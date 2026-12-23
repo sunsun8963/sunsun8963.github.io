@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline';" />
+  <title>《八字與大六壬》隱私政策 · Privacy Policy</title>
+  <style>
+    :root {
+      --linen: #E7E0D2;
+      --paper: #FDFCF9;
+      --paper-tint: #F6F3EC;
+      --ink: #1A1917;
+      --ink-2: #46433D;
+      --ink-3: #787368;
+      --zhu: #A62B22;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 16px 48px;
+      background: var(--linen);
+      color: var(--ink);
+      font-family: "Songti SC", "STSong", "Noto Serif TC", "Noto Serif SC", "PMingLiU", Georgia, serif;
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+    .sheet {
+      max-width: 760px;
+      margin: 0 auto;
+      background: var(--paper);
+      border: 1.5px solid var(--ink);
+      padding: 26px 24px 32px;
+    }
+    .crumb { margin-bottom: 14px; font-size: 0.85rem; }
+    .crumb a {
+      color: var(--ink-2);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(26, 25, 23, 0.25);
+    }
+    .crumb a:hover { color: var(--zhu); border-bottom-color: var(--zhu); }
+    .header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      border-bottom: 1.5px solid var(--ink);
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+    }
+    h1 { font-size: 1.45rem; margin: 0; letter-spacing: 0.06em; }
+    .subtitle { color: var(--zhu); font-size: 0.9rem; font-weight: 700; margin-top: 4px; }
+    .lang-switch {
+      display: inline-flex;
+      border: 1px solid var(--ink);
+      background: var(--paper-tint);
+    }
+    .lang-switch button {
+      border: 0;
+      background: transparent;
+      color: var(--ink-2);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      cursor: pointer;
+    }
+    .lang-switch button.active { background: var(--zhu); color: var(--paper); }
+    section {
+      border: 1px solid rgba(26, 25, 23, 0.24);
+      background: var(--paper);
+      padding: 16px 18px;
+      margin-bottom: 14px;
+    }
+    h2 {
+      font-size: 1.05rem;
+      margin: 0 0 8px;
+      color: var(--ink);
+      border-left: 3px solid var(--zhu);
+      padding-left: 9px;
+    }
+    p, ul { margin: 0 0 8px; color: var(--ink-2); font-size: 0.95rem; }
+    p:last-child, ul:last-child { margin-bottom: 0; }
+    ul { padding-left: 20px; }
+    .meta {
+      margin-top: 18px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(26, 25, 23, 0.2);
+      font-size: 0.85rem;
+      color: var(--ink-3);
+    }
+    .meta a { color: var(--ink-2); overflow-wrap: anywhere; }
+    body:not(.mode-hans):not(.mode-en) [data-lang="hans"],
+    body:not(.mode-hans):not(.mode-en) [data-lang="en"],
+    body.mode-hans [data-lang="hant"],
+    body.mode-hans [data-lang="en"],
+    body.mode-en [data-lang="hant"],
+    body.mode-en [data-lang="hans"] { display: none; }
+  </style>
+</head>
+<body>
+  <main class="sheet">
+    <div class="crumb">
+      <a href="index.html">← 返回系列主頁 / Back to Home</a>
+    </div>
+    <div class="header-bar">
+      <div>
+        <h1 data-lang="hant">《八字與大六壬》隱私政策</h1>
+        <h1 data-lang="hans">《八字与大六壬》隐私政策</h1>
+        <h1 data-lang="en">Privacy Policy · BaZi &amp; Da Liu Ren Study</h1>
+        <div class="subtitle" data-lang="hant">100% 離線單機運行 · 零雲端上傳 · 零第三方追蹤</div>
+        <div class="subtitle" data-lang="hans">100% 离线单机运行 · 零云端上传 · 零第三方追踪</div>
+        <div class="subtitle" data-lang="en">100% Offline On-Device · Zero Cloud Upload · Zero Third-Party Tracking</div>
+      </div>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" id="btn-hant" class="active" onclick="setLang('hant')">繁體</button>
+        <button type="button" id="btn-hans" onclick="setLang('hans')">简体</button>
+        <button type="button" id="btn-en" onclick="setLang('en')">EN</button>
+      </div>
+    </div>
+
+    <div data-lang="hant">
+      <section>
+        <h2>一、純離線架構與零資料收集承諾</h2>
+        <p>《八字與大六壬》（下稱「本應用」）為純離線單機傳統曆法與干支研習工具。所有曆算、排盤、刷題與典籍查閱均在您裝置本機離線完成；本應用不設帳號系統、不接入任何開發者伺服器、不內建任何第三方廣告、統計分析 SDK 或外部 AI 聯網接口，亦絕不收集、上傳、追蹤或向任何第三方共享您的個人資料。僅在透過 Apple StoreKit 2 載入內購商品價格或執行購買／恢復購買時，由 iOS 系統直接與 Apple 伺服器通訊。</p>
+      </section>
+      <section>
+        <h2>二、本機儲存內容、系統備份邊界與一鍵清除</h2>
+        <p>您在應用內建立的八字命盤檔案（名稱、性別、出生時刻、城市經緯度）、隨盤刷題紀錄、大六壬占案與覆盤筆記、以及介面偏好（語言、案頭基準城市、曆注密度）均僅儲存於您裝置本機沙盒（UserDefaults 與 WebKit 本地儲存）。若您開啟了 iOS 系統級 iCloud 裝置備份，或使用系統「通用剪貼簿」跨裝置貼上，該類系統行為由 Apple iOS 管理並受其隱私政策規範。</p>
+        <p>您可隨時於應用內「設定與備份 → 清除本機全部命盤與占案資料」一鍵徹底清空並校驗刪除雙卷業務資料與暫存匯出檔；該操作會保留已買斷權益、免費體驗計數與介面偏好（語言、案頭城市、曆注密度），且不影響您先前自行匯出至外部「檔案」之 JSON 備份副本及 iOS 系統備份。</p>
+      </section>
+      <section>
+        <h2>三、系統權限使用說明（均為選用）</h2>
+        <ul>
+          <li><strong>定位權限（使用期間 NSLocationWhenInUse）</strong>：僅在您主動點擊以下三處任一入口時，單次讀取裝置經緯度，用於本機離線匹配最近城市及換算真太陽時：① 首頁案頭城市「依目前 GPS 自動匹配最近城市」；② 大六壬起課設定「定位」按鈕；③ 下卷大六壬右上角更多選單（···）「定位目前經緯度」。座標不在背景持續讀取，亦絕不上傳網路。您隨時可於 iOS「設定 → 隱私權與安全性 → 定位服務」關閉本應用之定位權限。</li>
+          <li><strong>相簿寫入權限（NSPhotoLibraryAdd）</strong>：僅在您主動點擊「匯出高清盤圖」並於系統分享面板選擇「儲存影像」時，將本機產生的盤圖寫入系統相簿。</li>
+        </ul>
+        <p>即使拒絕或關閉上述權限，您仍可透過內建 380 城離線字典與所有排盤功能完整使用本應用。</p>
+      </section>
+      <section>
+        <h2>四、剪貼簿複製、分享與 JSON 備份</h2>
+        <p>本應用提供之「複製盤面／課式文本」（預設自動隱去姓名、備註、精確公曆日期與經緯度）、「匯出高清盤圖」及分卷獨立之「JSON 備份匯出／還原」（需先解鎖對應卷本，單檔上限 5 MB）均僅在您主動點擊時於本機產生，並交由 iOS 系統剪貼簿或系統分享面板處理。若您自行將複製之文本貼入任何外部工具或第三方服務，該外部服務之資料處理由其各自隱私政策規範。</p>
+      </section>
+      <section>
+        <h2>五、App Store 內購交易（StoreKit 2）</h2>
+        <p>應用啟動後會透過 Apple 官方 StoreKit 2 框架非同步取得商品價格，並在您主動執行一次性買斷或恢復購買時直接與 Apple 通訊及進行本機驗簽；本應用不接觸、不處理亦不儲存您的 Apple ID、銀行卡或帳單資訊。</p>
+      </section>
+      <div class="meta">生效日期：2026 年 12 月 22 日（適用於 v1.2.13 及後續純離線版本）。如有疑問，請來信至 <a href="mailto:mr.sun1989@qq.com">mr.sun1989@qq.com</a> 或見 <a href="support.html">技術支援與聯絡方式</a>。</div>
+    </div>
+
+    <div data-lang="hans">
+      <section>
+        <h2>一、纯离线架构与零数据收集承诺</h2>
+        <p>《八字与大六壬》（下称“本应用”）为纯离线单机传统历法与干支研习工具。所有历算、排盘、刷题与典籍查阅均在您设备本机离线完成；本应用不设账号系统、不接入任何开发者服务器、不内置任何第三方广告、统计分析 SDK 或外部 AI 联网接口，亦绝不收集、上传、追踪或向任何第三方共享您的个人数据。仅在通过 Apple StoreKit 2 加载内购商品价格或执行购买/恢复购买时，由 iOS 系统直接与 Apple 服务器通信。</p>
+      </section>
+      <section>
+        <h2>二、本机存储内容、系统备份边界与一键清除</h2>
+        <p>您在应用内建立的八字命盘档案（名称、性别、出生时刻、城市经纬度）、随盘刷题记录、大六壬占案与复盘笔记、以及界面偏好（语言、案头基准城市、历注密度）均仅存储于您设备本机沙盒（UserDefaults 与 WebKit 本地存储）。若您开启了 iOS 系统级 iCloud 设备备份，或使用系统“通用剪贴板”跨设备粘贴，该类系统行为由 Apple iOS 管理并受其隐私政策规范。</p>
+        <p>您可随时在应用内“设置与备份 → 清除本机全部命盘与占案数据”一键彻底清空并校验删除双卷业务数据与暂存导出文件；该操作会保留已买断权益、免费体验计数与界面偏好（语言、案头城市、历注密度），且不影响您先前自行导出至外部“文件”的 JSON 备份副本及 iOS 系统备份。</p>
+      </section>
+      <section>
+        <h2>三、系统权限使用说明（均为选用）</h2>
+        <ul>
+          <li><strong>定位权限（使用期间 NSLocationWhenInUse）</strong>：仅在您主动点击以下三处任一入口时，单次读取设备经纬度，用于本机离线匹配最近城市及换算真太阳时：① 首页案头城市“依当前 GPS 自动匹配最近城市”；② 大六壬起课设定“定位”按钮；③ 下卷大六壬右上角更多菜单（···）“定位当前经纬度”。坐标不在后台持续读取，亦绝不上传网络。您随时可在 iOS“设置 → 隐私与安全性 → 定位服务”关闭本应用的定位权限。</li>
+          <li><strong>相册写入权限（NSPhotoLibraryAdd）</strong>：仅在您主动点击“导出高清盘图”并在系统分享面板选择“存储图像”时，将本机生成的盘图写入系统相册。</li>
+        </ul>
+        <p>即使拒绝或关闭上述权限，您仍可通过内置 380 城离线字典与所有排盘功能完整使用本应用。</p>
+      </section>
+      <section>
+        <h2>四、剪贴板复制、分享与 JSON 备份</h2>
+        <p>本应用提供之“复制盘面/课式文本”（默认自动隐去姓名、备注、精确公历日期与经纬度）、“导出高清盘图”及分卷独立的“JSON 备份导出/还原”（需先解锁对应卷本，单文件上限 5 MB）均仅在您主动点击时于本机生成，并交由 iOS 系统剪贴板或系统分享面板处理。若您自行将复制的文本贴入任何外部工具或第三方服务，该外部服务的数据处理由其各自隐私政策规范。</p>
+      </section>
+      <section>
+        <h2>五、App Store 内购交易（StoreKit 2）</h2>
+        <p>应用启动后会通过 Apple 官方 StoreKit 2 框架异步获取商品价格，并在您主动执行一次性买断或恢复购买时直接与 Apple 通信及进行本机验签；本应用不接触、不处理亦不存储您的 Apple ID、银行卡或账单信息。</p>
+      </section>
+      <div class="meta">生效日期：2026 年 12 月 22 日（适用于 v1.2.13 及后续纯离线版本）。如有疑问，请发邮件至 <a href="mailto:mr.sun1989@qq.com">mr.sun1989@qq.com</a> 或见 <a href="support.html">技术支持与联系方式</a>。</div>
+    </div>
+
+    <div data-lang="en">
+      <section>
+        <h2>1. Offline Architecture &amp; Zero Data Collection</h2>
+        <p><em>BaZi &amp; Da Liu Ren</em> ("the App") is a standalone, offline traditional Chinese calendar and Gan-Zhi study workbench. All calendar calculations, charting, quizzes, and classical references run entirely on your device. The App requires no user account, connects to no developer servers, embeds no third-party advertising, analytics SDKs, or networked AI APIs, and never collects, transmits, tracks, or shares your personal data. Only Apple's StoreKit 2 framework communicates directly with Apple to fetch product pricing and process purchases or restorations.</p>
+      </section>
+      <section>
+        <h2>2. On-Device Storage, System Backup Boundaries &amp; One-Tap Deletion</h2>
+        <p>All profiles, study quiz records, Da Liu Ren case notes, and display preferences created in the App are stored exclusively inside your device's local sandbox (<code>UserDefaults</code> and local WebKit storage). If you enable iOS system-level iCloud Device Backup or use Apple Universal Clipboard across devices, those system features are managed by Apple under Apple's Privacy Policy.</p>
+        <p>You may permanently erase and verify deletion of all local charts, quiz records, case notes, and temporary export files at any time via <strong>Settings &amp; Backup → Clear All Local Profiles &amp; Cases</strong>. This action retains your purchased entitlements, free-trial usage counters, and display preferences (language, desk city, almanac density), and does not affect external JSON backup files you exported to Files or iOS system backups.</p>
+      </section>
+      <section>
+        <h2>3. Optional System Permissions</h2>
+        <ul>
+          <li><strong>Location When In Use</strong>: Requested only when you explicitly tap one of three optional GPS triggers—(1) Desk City Picker ("Match nearest city via GPS"), (2) Da Liu Ren Cast Settings ("Locate"), or (3) Volume II top-right <code>···</code> menu ("Locate Current Coordinates")—to perform a one-time on-device nearest-city lookup and true solar time longitude calculation. Coordinates are never tracked in the background or transmitted over the network. You can disable location permission at any time in iOS <strong>Settings → Privacy &amp; Security → Location Services</strong>.</li>
+          <li><strong>Photo Library Add-Only</strong>: Used only when you export an HD chart image and choose "Save Image" in the iOS system share sheet.</li>
+        </ul>
+        <p>Denying or revoking these permissions leaves all 380 built-in offline cities and all charting features 100% functional.</p>
+      </section>
+      <section>
+        <h2>4. Clipboard, System Share, JSON Backup &amp; StoreKit 2 Purchases</h2>
+        <p>Redacted plain-text exports, chart images, and per-volume JSON backups (requiring unlock of the respective volume; 5 MB file limit) are generated locally only upon your explicit action and handed off to the iOS clipboard or system share sheet. On launch and during purchase or restoration, Apple's official StoreKit 2 framework fetches pricing and verifies transactions directly with Apple; the App never accesses or stores your Apple ID or payment details.</p>
+      </section>
+      <div class="meta">Effective Date: December 22, 2026 (v1.2.13+). For privacy inquiries, email <a href="mailto:mr.sun1989@qq.com">mr.sun1989@qq.com</a> or visit our <a href="support.html">Support Page</a>.</div>
+    </div>
+  </main>
+
+  <script>
+    function setLang(mode) {
+      document.body.className = mode === 'hant' ? '' : ('mode-' + mode);
+      document.documentElement.lang = mode === 'hant' ? 'zh-Hant' : (mode === 'hans' ? 'zh-Hans' : 'en');
+      document.getElementById('btn-hant').className = mode === 'hant' ? 'active' : '';
+      document.getElementById('btn-hans').className = mode === 'hans' ? 'active' : '';
+      document.getElementById('btn-en').className = mode === 'en' ? 'active' : '';
+      try { localStorage.setItem('study_site_lang', mode); } catch (e) {}
+    }
+    (function initLang() {
+      var q = new URLSearchParams(window.location.search).get('lang');
+      if (q === 'hant' || q === 'hans' || q === 'en') { setLang(q); return; }
+      try {
+        var saved = localStorage.getItem('study_site_lang');
+        if (saved === 'hant' || saved === 'hans' || saved === 'en') { setLang(saved); return; }
+      } catch (e) {}
+      var nav = (navigator.language || '').toLowerCase();
+      if (nav.indexOf('zh-cn') === 0 || nav.indexOf('zh-sg') === 0 || nav.indexOf('zh-hans') === 0) setLang('hans');
+      else if (nav.indexOf('zh') !== 0 && nav.indexOf('en') === 0) setLang('en');
+    })();
+  </script>
+</body>
+</html>

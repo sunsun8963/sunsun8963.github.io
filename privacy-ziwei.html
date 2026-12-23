@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline';" />
+  <title>《紫微研習》隱私權政策 · Privacy Policy</title>
+  <style>
+    :root {
+      --linen: #E7E0D2;
+      --paper: #FDFCF9;
+      --paper-tint: #F6F3EC;
+      --ink: #1A1917;
+      --ink-2: #46433D;
+      --ink-3: #787368;
+      --zhu: #A62B22;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 16px 48px;
+      background: var(--linen);
+      color: var(--ink);
+      font-family: "Songti SC", "STSong", "Noto Serif TC", "Noto Serif SC", "PMingLiU", Georgia, serif;
+      line-height: 1.74;
+      -webkit-font-smoothing: antialiased;
+    }
+    .sheet {
+      max-width: 760px;
+      margin: 0 auto;
+      background: var(--paper);
+      border: 1.5px solid var(--ink);
+      padding: 26px 24px 32px;
+    }
+    .crumb {
+      margin-bottom: 14px;
+      font-size: 0.85rem;
+    }
+    .crumb a {
+      color: var(--ink-2);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(26, 25, 23, 0.25);
+    }
+    .crumb a:hover { color: var(--zhu); border-bottom-color: var(--zhu); }
+    .header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      border-bottom: 1.5px solid var(--ink);
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+    }
+    h1 { font-size: 1.45rem; margin: 0; letter-spacing: 0.06em; }
+    .subtitle { color: var(--zhu); font-size: 0.9rem; font-weight: 700; margin-top: 4px; }
+    .lead {
+      background: var(--paper-tint);
+      border: 1px solid rgba(26, 25, 23, 0.22);
+      padding: 13px 16px;
+      margin-bottom: 16px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .lang-switch {
+      display: inline-flex;
+      border: 1px solid var(--ink);
+      background: var(--paper-tint);
+    }
+    .lang-switch button {
+      border: 0;
+      background: transparent;
+      color: var(--ink-2);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      cursor: pointer;
+    }
+    .lang-switch button.active { background: var(--zhu); color: var(--paper); }
+    section {
+      border: 1px solid rgba(26, 25, 23, 0.22);
+      background: var(--paper);
+      padding: 16px 18px;
+      margin-bottom: 14px;
+    }
+    h2 {
+      font-size: 1.04rem;
+      margin: 0 0 8px;
+      color: var(--ink);
+      border-left: 3px solid var(--zhu);
+      padding-left: 9px;
+    }
+    p, ul { margin: 0 0 8px; color: var(--ink-2); font-size: 0.95rem; }
+    p:last-child, ul:last-child { margin-bottom: 0; }
+    ul { padding-left: 20px; }
+    .meta {
+      margin-top: 18px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(26, 25, 23, 0.2);
+      font-size: 0.85rem;
+      color: var(--ink-3);
+    }
+    .meta a, section a { color: var(--zhu); overflow-wrap: anywhere; }
+    body:not(.mode-hans):not(.mode-en) [data-lang="hans"],
+    body:not(.mode-hans):not(.mode-en) [data-lang="en"],
+    body.mode-hans [data-lang="hant"],
+    body.mode-hans [data-lang="en"],
+    body.mode-en [data-lang="hant"],
+    body.mode-en [data-lang="hans"] { display: none; }
+  </style>
+</head>
+<body>
+  <main class="sheet">
+    <div class="crumb">
+      <a href="index.html">← 返回系列主頁 / Back to Home</a>
+    </div>
+    <div class="header-bar">
+      <div>
+        <h1 data-lang="hant">《紫微研習》隱私權政策</h1>
+        <h1 data-lang="hans">《紫微研习》隐私政策</h1>
+        <h1 data-lang="en">Privacy Policy · Ziwei Study</h1>
+        <div class="subtitle" data-lang="hant">本機離線研習 · 零自有雲端 · 零第三方追蹤</div>
+        <div class="subtitle" data-lang="hans">本机离线研习 · 零自有云端 · 零第三方追踪</div>
+        <div class="subtitle" data-lang="en">On-Device Offline Study · Zero Cloud Servers · Zero Tracking</div>
+      </div>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" id="btn-hant" class="active" onclick="setLang('hant')">繁體</button>
+        <button type="button" id="btn-hans" onclick="setLang('hans')">简体</button>
+        <button type="button" id="btn-en" onclick="setLang('en')">EN</button>
+      </div>
+    </div>
+
+    <div data-lang="hant">
+      <div class="lead">《紫微研習》嚴格遵循隱私最小化原則，排盤與課程全部在 iPhone 本機離線完成，開發者不收集、不上傳、亦不向任何第三方分享您的個人資料。</div>
+      <section>
+        <h2>1. 離線執行邊界與零資料收集</h2>
+        <p>《紫微研習》無帳號註冊、無自有雲端伺服器、無第三方統計或廣告 SDK。排盤與課程網頁層透過系統規則攔截外網資源請求，排盤運算、查盤問答與課程練習均可離線完成，開發者不收集或接收您的任何個人資料。</p>
+        <p>僅在應用程式內購買、檢視即時價格與恢復購買時，由 Apple 官方 StoreKit 框架與 App Store 通訊；裝置 iCloud 雲端備份及系統剪貼簿同步遵循您的 iOS 系統設定。</p>
+      </section>
+      <section>
+        <h2>2. 本機資料儲存、保存期限與刪除</h2>
+        <p>您輸入的練習用出生資料、命盤檔案、課程閱讀與答題掌握紀錄、個人筆記及介面偏好（簡繁字體、日／夜讀主題）僅保存在本機應用程式沙盒內，保存期限由您自行控制。</p>
+        <p>您可隨時在「排盤」列表中刪除任意單張命盤；如需徹底清除本應用程式沙盒內的全部本機資料，請在 iOS 系統中選擇「刪除 App」（注意：iOS 系統的「卸載 App」會保留文稿與資料；您此前已主動匯出至「檔案」、相簿或其他應用程式外的備份與圖片需由您自行刪除）。</p>
+      </section>
+      <section>
+        <h2>3. 備份匯出、文本複製與分享去向</h2>
+        <p>僅當您主動點選「備份全部資料」「匯出學習進度」「複製盤面文本」或「分享命盤圖」時，應用程式才會將資料寫入系統剪貼簿或喚起 iOS 系統分享面板。</p>
+        <p>其中文本複製預設隱去姓名、出生日期時間、出生地點、精確虛歲及自由輸入的提問原文；3x 高清命盤圖包含盤面出生資訊與圖底研習聲明，公開分享前請自行確認是否需要裁切或遮蔽。匯出檔案的保管與分享目標完全由您自行決定，應用程式不會自動外發。</p>
+      </section>
+      <section>
+        <h2>4. 可選系統權限與內購付款</h2>
+        <ul>
+          <li><strong>本機通知（UNUserNotificationCenter）</strong>：預設關閉。僅在您主動開啟「複習提醒」後請求權限，用於在已掌握課卡到期當日 20:00 發送純本機提醒（若裝置處於專注模式或逾期未開啟，實際觸發時間遵循 iOS 系統排程），不經過任何遠端推播伺服器；您可隨時在應用程式內關閉，或前往 iOS「設定 → 通知 → 紫微研習」關閉通知授權。</li>
+          <li><strong>相簿僅新增權限（NSPhotoLibraryAdd）</strong>：僅在您匯出命盤研習圖並選擇「儲存影像」時觸發，不讀取相簿既有內容。</li>
+          <li><strong>應用程式內購買（StoreKit 2）</strong>：完整研習版一次性買斷與恢復購買由 Apple App Store 直接處理，本應用程式不接觸亦不保存您的付款方式或 Apple ID 憑證。</li>
+        </ul>
+      </section>
+      <section>
+        <h2>5. 傳統文化研習聲明與聯絡方式</h2>
+        <p>本軟體僅用於傳統文化與明代公有領域典籍《紫微斗數全書》之學習研究，不提供人生預測、醫療、法律或財務建議。</p>
+        <p>開發者支援信箱：<a href="mailto:mr.sun1989@qq.com">mr.sun1989@qq.com</a></p>
+      </section>
+      <div class="meta">生效與最後更新日期：2026-12-22。更多說明請見 <a href="support.html">技術支援與常見問題</a>。</div>
+    </div>
+
+    <div data-lang="hans">
+      <div class="lead">《紫微研习》严格遵循隐私最小化原则，排盘与课程全部在 iPhone 本机离线完成，开发者不收集、不上传、亦不向任何第三方分享您的个人数据。</div>
+      <section>
+        <h2>1. 离线运行边界与零数据收集</h2>
+        <p>《紫微研习》无账号注册、无自有云端服务器、无第三方统计或广告 SDK。排盘与课程网页层通过系统规则拦截外网资源请求，排盘运算、查盘问答与课程练习均可离线完成，开发者不收集或接收您的任何个人数据。</p>
+        <p>仅在应用内购买、查看实时价格与恢复购买时，由 Apple 官方 StoreKit 框架与 App Store 通信；设备 iCloud 云备份及系统剪贴板同步遵循您的 iOS 系统设置。</p>
+      </section>
+      <section>
+        <h2>2. 本机数据存储、保存期限与删除</h2>
+        <p>您输入的练习用出生资料、命盘档案、课程阅读与答题掌握记录、个人笔记及界面偏好（简繁字体、日／夜读主题）仅保存在本机应用沙盒内，保存期限由您自行控制。</p>
+        <p>您可随时在“排盘”列表中删除任意单张命盘；如需彻底清除本应用沙盒内的全部本机数据，请在 iOS 系统中选择“删除 App”（注意：iOS 系统的“卸载 App”会保留文稿与数据；您此前已主动导出到“文件”、相册或其他应用外的备份与图片需由您自行删除）。</p>
+      </section>
+      <section>
+        <h2>3. 备份导出、文本复制与分享去向</h2>
+        <p>仅当您主动点击“备份全部数据”“导出学习进度”“复制盘面文本”或“分享命盘图”时，应用才会将数据写入系统剪贴板或唤起 iOS 系统分享面板。</p>
+        <p>其中文本复制默认隐去姓名、出生日期时间、出生地点、精确虚岁及自由输入的提问原文；3x 高清命盘图包含盘面出生信息与图底研习声明，公开分享前请自行确认是否需要裁切或遮蔽。导出文件的保管与分享目标完全由您自行决定，应用不会自动外发。</p>
+      </section>
+      <section>
+        <h2>4. 可选系统权限与内购支付</h2>
+        <ul>
+          <li><strong>本机通知（UNUserNotificationCenter）</strong>：默认关闭。仅在您主动开启“复习提醒”后请求权限，用于在已掌握课卡到期当日 20:00 发送纯本机提醒（如遇系统专注模式或逾期顺延，实际送达遵循 iOS 系统调度），不经过任何远程推送服务器；您可随时在应用内关闭，或前往 iOS“设置 → 通知 → 紫微研习”关闭通知授权。</li>
+          <li><strong>相册仅添加权限（NSPhotoLibraryAdd）</strong>：仅在您导出命盘研习图并选择“存储图像”时触发，不读取相册既有内容。</li>
+          <li><strong>应用内购买（StoreKit 2）</strong>：完整研习版一次性买断与恢复购买由 Apple App Store 直接处理，本应用不接触也不保存您的支付方式或 Apple ID 凭据。</li>
+        </ul>
+      </section>
+      <section>
+        <h2>5. 传统文化研习声明与联系方式</h2>
+        <p>本软件仅用于传统文化与明代公有领域典籍《紫微斗数全书》之学习研究，不提供人生预测、医疗、法律或财务建议。</p>
+        <p>开发者支持邮箱：<a href="mailto:mr.sun1989@qq.com">mr.sun1989@qq.com</a></p>
+      </section>
+      <div class="meta">生效与最后更新日期：2026-12-22。更多说明请见 <a href="support.html">技术支持与常见问题</a>。</div>
+    </div>
+
+    <div data-lang="en">
+      <div class="lead">Ziwei Study follows strict data minimization. All chart calculations and lessons run offline on your iPhone, and the developer never collects, receives, or shares your personal data.</div>
+      <section>
+        <h2>1. Offline Boundaries &amp; Zero Data Collection</h2>
+        <p><em>Ziwei Study</em> requires no account, operates no developer servers, and embeds no third-party analytics or advertising SDKs. The chart and lesson web layer blocks external resource requests via system content rules so all chart calculations, Q&amp;A lookups, and course exercises run offline on-device.</p>
+        <p>Network communication occurs only through Apple's official StoreKit framework when checking local pricing, purchasing, or restoring purchases with the App Store. Device iCloud backups and Universal Clipboard sync follow your iOS system settings.</p>
+      </section>
+      <section>
+        <h2>2. On-Device Storage, Retention &amp; Deletion</h2>
+        <p>Practice birth profiles, saved charts, lesson and quiz progress, personal notes, and display preferences (Traditional/Simplified Chinese, Light/Night theme) are stored exclusively within your device's local App sandbox. You may delete any individual chart inside the App at any time. To erase all local App sandbox data permanently, choose <strong>Delete App</strong> in iOS (note that iOS "Offload App" retains documents and data; any backups or images you previously exported to Files or Photos remain under your own management).</p>
+      </section>
+      <section>
+        <h2>3. Exports, Redacted Copy &amp; Sharing</h2>
+        <p>Data is written to the system clipboard or passed to the iOS system share sheet only when you explicitly initiate a backup export, text copy, or chart image export. Plain-text exports omit names, exact birth dates/locations, exact age, and free-text Q&amp;A prompts by default. Exported 3x chart posters include chart birth details and a footer disclaimer; please review or crop before sharing publicly. The App never transmits exported files automatically.</p>
+      </section>
+      <section>
+        <h2>4. Optional Permissions &amp; StoreKit 2 Purchases</h2>
+        <ul>
+          <li><strong>Local Notifications</strong>: Disabled by default. Requested only if you opt in to spaced-repetition review reminders (scheduled locally on-device at 20:00, subject to iOS system scheduling and Focus modes, with no remote push server). You may disable reminders anytime inside the App or via iOS <strong>Settings → Notifications → Ziwei Study</strong>.</li>
+          <li><strong>Photo Library Add-Only</strong>: Triggered only when saving an exported 3x chart poster to Photos; the App never reads your existing photo library.</li>
+          <li><strong>In-App Purchases</strong>: One-time full edition unlock and purchase restoration are handled directly by Apple StoreKit 2. The App never accesses or stores your Apple ID or payment details.</li>
+        </ul>
+      </section>
+      <section>
+        <h2>5. Cultural Study Disclaimer &amp; Contact</h2>
+        <p>This software is intended solely for cultural education and study of the public-domain Ming-dynasty text <em>Zi Wei Dou Shu Quan Shu</em>. It does not provide life predictions or medical, legal, or financial advice.</p>
+        <p>Developer Support Email: <a href="mailto:mr.sun1989@qq.com">mr.sun1989@qq.com</a></p>
+      </section>
+      <div class="meta">Effective &amp; Last Updated: December 22, 2026. For questions, visit our <a href="support.html">Support Page</a>.</div>
+    </div>
+  </main>
+
+  <script>
+    function setLang(mode) {
+      document.body.className = mode === 'hant' ? '' : ('mode-' + mode);
+      document.documentElement.lang = mode === 'hant' ? 'zh-Hant' : (mode === 'hans' ? 'zh-Hans' : 'en');
+      document.getElementById('btn-hant').className = mode === 'hant' ? 'active' : '';
+      document.getElementById('btn-hans').className = mode === 'hans' ? 'active' : '';
+      document.getElementById('btn-en').className = mode === 'en' ? 'active' : '';
+      try { localStorage.setItem('study_site_lang', mode); } catch (e) {}
+    }
+    (function initLang() {
+      var q = new URLSearchParams(window.location.search).get('lang');
+      if (q === 'hant' || q === 'hans' || q === 'en') { setLang(q); return; }
+      try {
+        var saved = localStorage.getItem('study_site_lang');
+        if (saved === 'hant' || saved === 'hans' || saved === 'en') { setLang(saved); return; }
+      } catch (e) {}
+      var nav = (navigator.language || '').toLowerCase();
+      if (nav.indexOf('zh-cn') === 0 || nav.indexOf('zh-sg') === 0 || nav.indexOf('zh-hans') === 0) setLang('hans');
+      else if (nav.indexOf('zh') !== 0 && nav.indexOf('en') === 0) setLang('en');
+    })();
+  </script>
+</body>
+</html>

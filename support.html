@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline';" />
+  <title>技術支援與常見問題 · Support &amp; FAQ</title>
+  <style>
+    :root {
+      --linen: #E7E0D2;
+      --paper: #FDFCF9;
+      --paper-tint: #F6F3EC;
+      --ink: #1A1917;
+      --ink-2: #46433D;
+      --ink-3: #787368;
+      --zhu: #A62B22;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 16px 48px;
+      background: var(--linen);
+      color: var(--ink);
+      font-family: "Songti SC", "STSong", "Noto Serif TC", "Noto Serif SC", "PMingLiU", Georgia, serif;
+      line-height: 1.74;
+      -webkit-font-smoothing: antialiased;
+    }
+    .sheet {
+      max-width: 760px;
+      margin: 0 auto;
+      background: var(--paper);
+      border: 1.5px solid var(--ink);
+      padding: 26px 24px 32px;
+    }
+    .crumb { margin-bottom: 14px; font-size: 0.85rem; }
+    .crumb a {
+      color: var(--ink-2);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(26, 25, 23, 0.25);
+    }
+    .crumb a:hover { color: var(--zhu); border-bottom-color: var(--zhu); }
+    .header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      border-bottom: 1.5px solid var(--ink);
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+    }
+    h1 { font-size: 1.45rem; margin: 0; letter-spacing: 0.06em; }
+    .subtitle { color: var(--zhu); font-size: 0.9rem; font-weight: 700; margin-top: 4px; }
+    .lang-switch {
+      display: inline-flex;
+      border: 1px solid var(--ink);
+      background: var(--paper-tint);
+    }
+    .lang-switch button {
+      border: 0;
+      background: transparent;
+      color: var(--ink-2);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      cursor: pointer;
+    }
+    .lang-switch button.active { background: var(--zhu); color: var(--paper); }
+    .contact-card {
+      background: var(--paper-tint);
+      border: 1px solid var(--ink);
+      padding: 16px 18px;
+      margin-bottom: 18px;
+    }
+    .contact-card strong { color: var(--ink); }
+    .contact-card a, details a { color: var(--zhu); font-weight: 700; overflow-wrap: anywhere; }
+    details {
+      border: 1px solid rgba(26, 25, 23, 0.22);
+      background: var(--paper);
+      padding: 13px 16px;
+      margin-bottom: 11px;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--ink);
+      font-size: 0.98rem;
+    }
+    details p {
+      margin: 10px 0 0;
+      color: var(--ink-2);
+      font-size: 0.93rem;
+    }
+    body:not(.mode-hans):not(.mode-en) [data-lang="hans"],
+    body:not(.mode-hans):not(.mode-en) [data-lang="en"],
+    body.mode-hans [data-lang="hant"],
+    body.mode-hans [data-lang="en"],
+    body.mode-en [data-lang="hant"],
+    body.mode-en [data-lang="hans"] { display: none; }
+  </style>
+</head>
+<body>
+  <main class="sheet">
+    <div class="crumb">
+      <a href="index.html">← 返回系列主頁 / Back to Home</a>
+    </div>
+    <div class="header-bar">
+      <div>
+        <h1 data-lang="hant">技術支援與常見問題</h1>
+        <h1 data-lang="hans">技术支持与常见问题</h1>
+        <h1 data-lang="en">Support &amp; FAQ</h1>
+        <div class="subtitle" data-lang="hant">適用於《八字與大六壬》與《紫微研習》iOS 版</div>
+        <div class="subtitle" data-lang="hans">适用于《八字与大六壬》与《紫微研习》iOS 版</div>
+        <div class="subtitle" data-lang="en">For BaZi &amp; Da Liu Ren and Ziwei Study (iOS)</div>
+      </div>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" id="btn-hant" class="active" onclick="setLang('hant')">繁體</button>
+        <button type="button" id="btn-hans" onclick="setLang('hans')">简体</button>
+        <button type="button" id="btn-en" onclick="setLang('en')">EN</button>
+      </div>
+    </div>
+
+    <div data-lang="hant">
+      <div class="contact-card">
+        <p style="margin:0 0 6px;"><strong>聯絡開發者</strong>：如遇排盤口徑核對、檔案還原、桌面小工具或購買恢復問題，請來信至 <a href="mailto:mr.sun1989@qq.com">mr.sun1989@qq.com</a>（建議附註 App 名稱、iOS 版本與問題簡述，通常於 48 小時內回覆）。</p>
+        <p style="margin:0;font-size:0.86rem;color:#787368;">註：兩款應用皆為本機離線研習軟體，開發者無法存取您本機上的任何命盤或占案資料。</p>
+      </div>
+
+      <details open>
+        <summary>1. 更換新 iPhone 或重裝 App 後，如何恢復已買斷的權益？</summary>
+        <p>請確認新裝置登入的是原購買所使用的 Apple ID，在《紫微研習》右上角「··· → 恢復購買」或《八字與大六壬》「設定與備份 → 卷本買斷與恢復購買 → 恢復先前購買」點擊一次即可同步 Apple 官方購買紀錄，無需重複付費。</p>
+      </details>
+      <details>
+        <summary>2. 為什麼沒有雲端同步？換手機怎麼把命盤和學習進度帶走？</summary>
+        <p>為徹底保護您的生辰隱私，兩款應用不設帳號與自有雲端伺服器。換機前，請依各應用路徑匯出本機 JSON 備份，透過 AirDrop 或存至「檔案 / iCloud 雲碟」再於新機匯入：《紫微研習》請至「排盤 → 當前盤時間口徑與本地備份」操作；<strong>《八字與大六壬》的 JSON 備份與還原需先買斷解鎖對應卷本，且上卷（八字）與下卷（大六壬）分開操作，單檔匯入上限 5 MB，還原會覆蓋該卷現有資料</strong>。換機時請先在新機恢復購買，再分別匯入備份並確認無誤後，才清除舊機資料。「恢復購買」僅恢復已購功能權益，不會找回已刪除的命盤或占案。</p>
+      </details>
+      <details>
+        <summary>3. 在《八字與大六壬》中，已經買了一卷，補齊另一卷和買雙卷合集有何差別？</summary>
+        <p>如果您已買斷其中一卷（例如八字卷），建議直接在買斷頁補齊另一單卷（大六壬卷），兩卷集齊後即自動等價於雙卷合集，並同步開放「八字本命行年一鍵卷內聯動起大六壬」。因 App Store 非消耗型內購不支援自動折抵差價，買斷頁會主動提醒您避免重複付費。</p>
+      </details>
+      <details>
+        <summary>4. 《八字與大六壬》桌面小工具的時區與刷新規則是什麼？</summary>
+        <p>桌面小工具固定採用東八區（UTC+8）基準與系統預設簡繁語言，實際刷新時機由 iOS WidgetKit 系統排程決定；若您身處歐美等非東八區時區，桌面小工具顯示的日期可能與首頁依案頭城市顯示的日期存在跨日時差。</p>
+      </details>
+      <details>
+        <summary>5. 「一鍵複製脫敏文本／研習約束詞」要怎麼搭配外部學習工具使用？</summary>
+        <p>兩款應用皆不內建聯網 AI，但提供一鍵複製結構化盤面文本與口徑約束詞。《紫微研習》預設隱去姓名、出生日期時間、出生地點、精確虛歲與自由輸入的提問原文；《八字與大六壬》預設隱去姓名、備註、精確公曆日期與經緯度，方便自存筆記或貼入外部學習工具對照查盤；貼出前仍建議您自行確認內容不包含不願分享的個人資訊。</p>
+      </details>
+      <details>
+        <summary>6. 如何申請 App Store 退款？</summary>
+        <p>所有內購均由 Apple App Store 直接結算。如需申請退款，請前往 Apple 官方回報頁面 <a href="https://reportaproblem.apple.com" target="_blank" rel="noopener noreferrer">reportaproblem.apple.com</a> 登入您的 Apple ID 提出申請。</p>
+      </details>
+    </div>
+
+    <div data-lang="hans">
+      <div class="contact-card">
+        <p style="margin:0 0 6px;"><strong>联系开发者</strong>：如遇排盘口径核对、备份还原、桌面小组件或恢复购买问题，请发邮件至 <a href="mailto:mr.sun1989@qq.com">mr.sun1989@qq.com</a>（建议注明 App 名称、iOS 版本与问题简述，通常于 48 小时内回复）。</p>
+        <p style="margin:0;font-size:0.86rem;color:#787368;">注：两款应用均为本机离线研习软件，开发者无法访问您本机上的任何命盘或占案数据。</p>
+      </div>
+
+      <details open>
+        <summary>1. 更换新 iPhone 或重装 App 后，如何恢复已买断的权益？</summary>
+        <p>请确认新设备登录的是原购买使用的 Apple ID，在《紫微研习》右上角“··· → 恢复购买”或《八字与大六壬》“设置与备份 → 卷本买断与恢复购买 → 恢复先前购买”点击一次即可同步 Apple 官方购买记录，无需重复付费。</p>
+      </details>
+      <details>
+        <summary>2. 为什么没有云端同步？换手机怎么把命盘和学习进度带走？</summary>
+        <p>为彻底保护您的生辰隐私，两款应用不设账号与自有云服务器。换机前，请按各应用路径导出本机 JSON 备份，通过隔空投送或存至“文件 / iCloud 云盘”再于新机导入：《紫微研习》请至“排盘 → 当前盘时间口径与本地备份”操作；<strong>《八字与大六壬》的 JSON 备份与还原需先买断解锁对应卷本，且上卷（八字）与下卷（大六壬）分开操作，单文件导入上限 5 MB，还原会覆盖该卷现有数据</strong>。换机时请先在新机恢复购买，再分别导入备份并确认无误后，才清除旧机数据。“恢复购买”仅恢复已购功能权益，不会找回已删除的命盘或占案。</p>
+      </details>
+      <details>
+        <summary>3. 在《八字与大六壬》中，已经买了一卷，补齐另一卷和买双卷合集有什么区别？</summary>
+        <p>如果您已买断其中一卷（例如八字卷），建议直接在买断页补齐另一单卷（大六壬卷），双卷集齐后即自动等价于双卷合集，并同步开放“八字本命行年一键卷内联动起大六壬”。因 App Store 非消耗型内购不支持自动抵扣差价，买断页会主动提示避免重复付费。</p>
+      </details>
+      <details>
+        <summary>4. 《八字与大六壬》桌面小组件的时区与刷新规则是什么？</summary>
+        <p>桌面小组件固定采用东八区（UTC+8）基准与系统默认简繁语言，实际刷新时机由 iOS WidgetKit 系统排程决定；若您身处欧美等非东八区时区，桌面小组件显示的日期可能与首页依案头城市显示的日期存在跨日时差。</p>
+      </details>
+      <details>
+        <summary>5. “一键复制脱敏文本／研习约束词”怎么搭配外部学习工具使用？</summary>
+        <p>两款应用均不内置联网 AI，但提供一键复制结构化盘面文本与口径约束词。《紫微研习》默认隐去姓名、出生日期时间、出生地点、精确虚岁及自由输入的提问原文；《八字与大六壬》默认隐去姓名、备注、精确公历日期与经纬度，便于自存笔记或粘贴至外部学习工具对照查盘；粘贴前仍建议您自行核对内容不包含不愿分享的个人隐私。</p>
+      </details>
+      <details>
+        <summary>6. 如何申请 App Store 退款？</summary>
+        <p>所有内购均由 Apple App Store 直接结算。如需申请退款，请前往 Apple 官方回报页面 <a href="https://reportaproblem.apple.com" target="_blank" rel="noopener noreferrer">reportaproblem.apple.com</a> 登录您的 Apple ID 提交申请。</p>
+      </details>
+    </div>
+
+    <div data-lang="en">
+      <div class="contact-card">
+        <p style="margin:0 0 6px;"><strong>Contact Developer</strong>: For chart verification, backup restoration, Home Screen widgets, or purchase issues, email <a href="mailto:mr.sun1989@qq.com">mr.sun1989@qq.com</a> (please include the App name and iOS version; typical reply within 48 hours).</p>
+        <p style="margin:0;font-size:0.86rem;color:#787368;">Note: Both apps run offline on-device. The developer cannot view or retrieve data stored on your iPhone.</p>
+      </div>
+
+      <details open>
+        <summary>1. How do I restore my one-time purchase on a new iPhone?</summary>
+        <p>Sign in with the same Apple ID used for your original purchase, then tap <strong>Restore Purchases</strong>—in <em>Ziwei Study</em> via <strong>··· → Restore Purchases</strong>, or in <em>BaZi &amp; Da Liu Ren</em> via <strong>Settings &amp; Backup → Volume Unlock &amp; Restore → Restore Previous Purchases</strong>.</p>
+      </details>
+      <details>
+        <summary>2. How do I migrate my charts and study progress without cloud accounts?</summary>
+        <p>In <em>Ziwei Study</em>, open <strong>Charts (排盤) → Time Policy &amp; Local Backup</strong> to export a full local backup file. In <em>BaZi &amp; Da Liu Ren</em>, <strong>JSON backup and restore require unlocking the corresponding volume and are performed separately for Volume I (BaZi) and Volume II (Da Liu Ren)</strong> (5 MB max per file; restoring overwrites existing data in that volume). When switching devices, restore your purchases on the new device first, import each volume's backup and verify it before wiping the old device. <strong>Restore Purchases</strong> restores unlocked entitlements only—it does not recover deleted charts or cases.</p>
+      </details>
+      <details>
+        <summary>3. If I already own one volume in BaZi &amp; Da Liu Ren, should I buy the other single volume or the bundle?</summary>
+        <p>Buy the remaining single volume. Owning both single volumes automatically unlocks all Dual Bundle features, including cross-volume BaZi-to-Da-Liu-Ren linking, without paying twice.</p>
+      </details>
+      <details>
+        <summary>4. What timezone and refresh rules apply to the BaZi &amp; Da Liu Ren Home Screen widgets?</summary>
+        <p>The Home Screen widgets use a fixed <strong>UTC+8</strong> baseline and your iOS system Simplified/Traditional Chinese language preference, with refresh timing scheduled by iOS WidgetKit. If you are in Europe, the Americas, or another non-UTC+8 timezone, the widget date may differ by one day from the in-app Home Almanac set to your local desk city.</p>
+      </details>
+      <details>
+        <summary>5. How does redacted plain-text &amp; study prompt export work with external tools?</summary>
+        <p>Neither app embeds cloud AI APIs. Instead, you can copy structured chart data and rule constraints offline. In <em>Ziwei Study</em>, names, exact birth dates/locations, exact age, and free-text Q&amp;A prompts are omitted by default; in <em>BaZi &amp; Da Liu Ren</em>, names, notes, exact Gregorian dates, and coordinates are omitted by default. Please review copied text before pasting it into any external tool.</p>
+      </details>
+      <details>
+        <summary>6. How do I request a refund?</summary>
+        <p>All purchases are processed by Apple. Visit <a href="https://reportaproblem.apple.com" target="_blank" rel="noopener noreferrer">reportaproblem.apple.com</a> with your Apple ID to request a refund.</p>
+      </details>
+    </div>
+  </main>
+
+  <script>
+    function setLang(mode) {
+      document.body.className = mode === 'hant' ? '' : ('mode-' + mode);
+      document.documentElement.lang = mode === 'hant' ? 'zh-Hant' : (mode === 'hans' ? 'zh-Hans' : 'en');
+      document.getElementById('btn-hant').className = mode === 'hant' ? 'active' : '';
+      document.getElementById('btn-hans').className = mode === 'hans' ? 'active' : '';
+      document.getElementById('btn-en').className = mode === 'en' ? 'active' : '';
+      try { localStorage.setItem('study_site_lang', mode); } catch (e) {}
+    }
+    (function initLang() {
+      var q = new URLSearchParams(window.location.search).get('lang');
+      if (q === 'hant' || q === 'hans' || q === 'en') { setLang(q); return; }
+      try {
+        var saved = localStorage.getItem('study_site_lang');
+        if (saved === 'hant' || saved === 'hans' || saved === 'en') { setLang(saved); return; }
+      } catch (e) {}
+      var nav = (navigator.language || '').toLowerCase();
+      if (nav.indexOf('zh-cn') === 0 || nav.indexOf('zh-sg') === 0 || nav.indexOf('zh-hans') === 0) setLang('hans');
+      else if (nav.indexOf('zh') !== 0 && nav.indexOf('en') === 0) setLang('en');
+    })();
+  </script>
+</body>
+</html>

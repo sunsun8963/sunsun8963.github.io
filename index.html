@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:;" />
+  <title>宋明朱墨 · 離線傳統曆算研習系列｜紫微研習 × 八字與大六壬</title>
+  <meta name="description" content="本機離線 iOS 傳統曆算研習系列：《紫微研習》與《八字與大六壬》。無帳號、無廣告、無訂閱，一次買斷永久使用。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://sunsun8963.github.io/" />
+  <meta property="og:title" content="宋明朱墨 · 離線傳統曆算研習系列｜紫微研習 × 八字與大六壬" />
+  <meta property="og:description" content="本機離線 iOS 傳統曆算研習系列：無帳號、無廣告、無訂閱，一次買斷永久使用。" />
+  <meta property="og:image" content="https://sunsun8963.github.io/ziwei-preview.png" />
+  <style>
+    :root {
+      --linen: #E7E0D2;
+      --paper: #FDFCF9;
+      --paper-tint: #F6F3EC;
+      --paper-deep: #EFE9DC;
+      --ink: #1A1917;
+      --ink-2: #46433D;
+      --ink-3: #787368;
+      --zhu: #A62B22;
+      --zhu-dark: #851F18;
+      --pine: #2D6A4F;
+      --ochre: #9A5B13;
+      --indigo: #2B547E;
+      --border: rgba(26, 25, 23, 0.2);
+      --border-strong: rgba(26, 25, 23, 0.78);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      padding: 24px 16px 64px;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(166, 43, 34, 0.05), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(26, 25, 23, 0.04), transparent 34%),
+        var(--linen);
+      color: var(--ink);
+      font-family: "Songti SC", "STSong", "Noto Serif TC", "Noto Serif SC", "PMingLiU", Georgia, serif;
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+    .page {
+      max-width: 960px;
+      margin: 0 auto;
+      background: var(--paper);
+      border: 1.5px solid var(--ink);
+      box-shadow: 0 18px 40px rgba(26, 25, 23, 0.08);
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 26px;
+      background: var(--paper-tint);
+      border-bottom: 1.5px solid var(--ink);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+    .seal {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      background: var(--zhu);
+      color: var(--paper);
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.04em;
+      border: 1px solid var(--zhu-dark);
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-size: 1.04rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--ink-3);
+      letter-spacing: 0.04em;
+    }
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .nav-links {
+      display: flex;
+      gap: 14px;
+      font-size: 0.88rem;
+    }
+    .nav-links a {
+      color: var(--ink-2);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      padding-bottom: 1px;
+    }
+    .nav-links a:hover {
+      color: var(--zhu);
+      border-bottom-color: var(--zhu);
+    }
+    .lang-switch {
+      display: inline-flex;
+      border: 1px solid var(--ink);
+      background: var(--paper);
+    }
+    .lang-switch button {
+      border: 0;
+      background: transparent;
+      color: var(--ink-2);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      cursor: pointer;
+    }
+    .lang-switch button.active {
+      background: var(--zhu);
+      color: var(--paper);
+    }
+    .hero {
+      padding: 40px 28px 34px;
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+    }
+    .eyebrow {
+      display: inline-block;
+      border: 1px solid var(--zhu);
+      color: var(--zhu);
+      background: rgba(166, 43, 34, 0.05);
+      padding: 3px 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      margin: 0 auto 14px;
+      max-width: 720px;
+      font-size: clamp(1.65rem, 3.6vw, 2.35rem);
+      line-height: 1.32;
+      letter-spacing: 0.05em;
+      font-weight: 700;
+    }
+    .hero p {
+      margin: 0 auto 22px;
+      max-width: 650px;
+      color: var(--ink-2);
+      font-size: 1rem;
+    }
+    .pillars {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .pillar {
+      font-size: 0.84rem;
+      color: var(--ink-2);
+      background: var(--paper-tint);
+      border: 1px solid var(--border);
+      padding: 4px 12px;
+    }
+    .pillar strong { color: var(--ink); }
+    .apps {
+      padding: 30px 26px 24px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+    }
+    .app-card {
+      border: 1.5px solid var(--ink);
+      background: var(--paper);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .app-head {
+      padding: 18px 20px 14px;
+      background: var(--paper-tint);
+      border-bottom: 1px solid var(--border-strong);
+    }
+    .app-badge {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--zhu);
+      margin-bottom: 6px;
+    }
+    .app-head h2 {
+      margin: 0 0 6px;
+      font-size: 1.35rem;
+      letter-spacing: 0.05em;
+    }
+    .app-tagline {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--ink-2);
+    }
+    .app-body {
+      padding: 18px 20px;
+      flex: 1;
+    }
+    .feature-list {
+      margin: 0 0 16px;
+      padding: 0;
+      list-style: none;
+    }
+    .feature-list li {
+      position: relative;
+      padding-left: 16px;
+      margin-bottom: 9px;
+      font-size: 0.92rem;
+      color: var(--ink-2);
+    }
+    .feature-list li::before {
+      content: "▪";
+      position: absolute;
+      left: 0;
+      color: var(--zhu);
+    }
+    .feature-list strong { color: var(--ink); }
+    .swatch-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 12px 0 4px;
+    }
+    .swatch {
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 3px;
+      color: #FDFCF9;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    .s-lu { background: var(--pine); }
+    .s-quan { background: var(--ochre); }
+    .s-ke { background: var(--indigo); }
+    .s-ji { background: var(--zhu); }
+    .price-box {
+      background: var(--paper-tint);
+      border-top: 1px dashed var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 13px 20px;
+      font-size: 0.87rem;
+      color: var(--ink-2);
+    }
+    .price-box strong {
+      color: var(--ink);
+    }
+    .price-num {
+      color: var(--zhu);
+      font-weight: 700;
+    }
+    .app-foot {
+      padding: 16px 20px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--zhu);
+      color: var(--paper);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 9px 18px;
+      border: 1px solid var(--zhu-dark);
+      letter-spacing: 0.04em;
+      transition: background 0.15s ease;
+    }
+    .btn-primary:hover { background: var(--zhu-dark); }
+    .btn-soon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--paper-deep);
+      color: var(--ink-2);
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 9px 16px;
+      border: 1px solid var(--border-strong);
+      letter-spacing: 0.04em;
+      cursor: default;
+      user-select: none;
+    }
+    .preview-shot {
+      margin: 14px 0 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--paper-tint);
+      padding: 8px;
+      text-align: center;
+    }
+    .preview-shot img {
+      display: block;
+      width: 100%;
+      max-width: 300px;
+      height: auto;
+      margin: 0 auto;
+      border: 1px solid var(--border);
+    }
+    .preview-shot figcaption {
+      margin-top: 6px;
+      font-size: 0.78rem;
+      color: var(--ink-3);
+    }
+    .btn-ghost {
+      color: var(--ink-2);
+      text-decoration: none;
+      font-size: 0.84rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 2px;
+    }
+    .btn-ghost:hover {
+      color: var(--zhu);
+      border-bottom-color: var(--zhu);
+    }
+    .principles {
+      padding: 10px 26px 30px;
+    }
+    .section-title {
+      font-size: 1.12rem;
+      margin: 0 0 14px;
+      padding-left: 10px;
+      border-left: 3px solid var(--zhu);
+      letter-spacing: 0.06em;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .mini-card {
+      background: var(--paper-tint);
+      border: 1px solid var(--border);
+      padding: 15px 16px;
+    }
+    .mini-card h3 {
+      margin: 0 0 6px;
+      font-size: 0.96rem;
+      color: var(--ink);
+    }
+    .mini-card p {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--ink-2);
+    }
+    footer {
+      padding: 20px 26px 26px;
+      border-top: 1.5px solid var(--ink);
+      background: var(--paper-tint);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.84rem;
+      color: var(--ink-3);
+    }
+    footer a {
+      color: var(--ink-2);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border);
+    }
+    footer a:hover {
+      color: var(--zhu);
+      border-bottom-color: var(--zhu);
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    body:not(.mode-hans):not(.mode-en) [data-lang="hans"],
+    body:not(.mode-hans):not(.mode-en) [data-lang="en"],
+    body.mode-hans [data-lang="hant"],
+    body.mode-hans [data-lang="en"],
+    body.mode-en [data-lang="hant"],
+    body.mode-en [data-lang="hans"] { display: none; }
+    @media (max-width: 780px) {
+      .apps, .grid-3 { grid-template-columns: 1fr; }
+      .topbar { padding: 14px 18px; }
+      .hero { padding: 30px 18px 26px; }
+      .apps, .principles, footer { padding-left: 18px; padding-right: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <div class="brand">
+        <span class="seal" aria-hidden="true">曆</span>
+        <div>
+          <div class="brand-title" data-lang="hant">宋明朱墨 · 離線研習系列</div>
+          <div class="brand-title" data-lang="hans">宋明朱墨 · 离线研习系列</div>
+          <div class="brand-title" data-lang="en">Song-Ming Offline Study Suite</div>
+          <div class="brand-sub" data-lang="hant">iOS 傳統曆算與古籍自學工具</div>
+          <div class="brand-sub" data-lang="hans">iOS 传统历算与古籍自学工具</div>
+          <div class="brand-sub" data-lang="en">Standalone iOS Classical Calendar &amp; Study Apps</div>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#apps" data-lang="hant">兩款應用</a>
+          <a href="#apps" data-lang="hans">两款应用</a>
+          <a href="#apps" data-lang="en">Apps</a>
+          <a href="support.html" data-lang="hant">支援與常見問題</a>
+          <a href="support.html" data-lang="hans">支持与常见问题</a>
+          <a href="support.html" data-lang="en">Support &amp; FAQ</a>
+        </nav>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" id="btn-hant" class="active" onclick="setLang('hant')">繁體</button>
+          <button type="button" id="btn-hans" onclick="setLang('hans')">简体</button>
+          <button type="button" id="btn-en" onclick="setLang('en')">EN</button>
+        </div>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow" data-lang="hant">即將上架海外 App Store · 繁簡雙語</div>
+      <div class="eyebrow" data-lang="hans">即将上架海外 App Store · 繁简双语</div>
+      <div class="eyebrow" data-lang="en">COMING SOON ON THE APP STORE · TRADITIONAL &amp; SIMPLIFIED CHINESE</div>
+
+      <h1 data-lang="hant">還給傳統曆算一片安靜的宣紙案頭</h1>
+      <h1 data-lang="hans">还给传统历算一片安静的宣纸案头</h1>
+      <h1 data-lang="en">Quiet, 100% Offline Workbenches for Classical Chinese Studies</h1>
+
+      <p data-lang="hant">不要求註冊帳號、不上傳生辰隱私、沒有開屏廣告，也沒有按月扣款的訂閱焦慮。把古籍口徑、精準曆算與系統練習裝進你的 iPhone，隨時隨地飛航模式可讀可用。</p>
+      <p data-lang="hans">不要求注册账号、不上传生辰隐私、没有开屏广告，也没有按月扣款的订阅焦虑。把古籍口径、精准历算与系统练习装进你的 iPhone，随时随地飞行模式可读可用。</p>
+      <p data-lang="en">No accounts, no cloud uploads, no ads, and no recurring subscriptions. Built for serious learners who value classical accuracy, visual calm, and complete on-device privacy.</p>
+
+      <div class="pillars">
+        <span class="pillar" data-lang="hant"><strong>本機離線研習</strong> · 無帳號、無自有雲端</span>
+        <span class="pillar" data-lang="hans"><strong>本机离线研习</strong> · 无账号、无自有云端</span>
+        <span class="pillar" data-lang="en"><strong>Offline On-Device</strong> · No Accounts or Cloud</span>
+
+        <span class="pillar" data-lang="hant"><strong>一次買斷</strong> · 零廣告、零訂閱套路</span>
+        <span class="pillar" data-lang="hans"><strong>一次买断</strong> · 零广告、零订阅套路</span>
+        <span class="pillar" data-lang="en"><strong>One-Time Purchase</strong> · No Subscriptions</span>
+
+        <span class="pillar" data-lang="hant"><strong>脫敏文本複製</strong> · 結構化盤面與約束詞</span>
+        <span class="pillar" data-lang="hans"><strong>脱敏文本复制</strong> · 结构化盘面与约束词</span>
+        <span class="pillar" data-lang="en"><strong>Redacted Export</strong> · Structured Study Prompts</span>
+      </div>
+    </section>
+
+    <section class="apps" id="apps">
+      <!-- App 1: 八字與大六壬 -->
+      <article class="app-card">
+        <div>
+          <div class="app-head">
+            <div class="app-badge" data-lang="hant">卷一 · 古曆單日曆 × 雙卷專業工作臺</div>
+            <div class="app-badge" data-lang="hans">卷一 · 古历单日历 × 双卷专业工作台</div>
+            <div class="app-badge" data-lang="en">APP 01 · CLASSICAL ALMANAC + BAZI &amp; DA LIU REN</div>
+
+            <h2 data-lang="hant">八字與大六壬</h2>
+            <h2 data-lang="hans">八字与大六壬</h2>
+            <h2 data-lang="en">BaZi &amp; Da Liu Ren</h2>
+
+            <p class="app-tagline" data-lang="hant">宋明朱墨傳統單日曆、免費桌面小工具，以及統一曆算基準的四柱與栻盤雙卷合集。</p>
+            <p class="app-tagline" data-lang="hans">宋明朱墨传统单日历、免费桌面小组件，以及统一历算基准的四柱与栻盘双卷合集。</p>
+            <p class="app-tagline" data-lang="en">Ad-free classical Chinese almanac widgets paired with offline Four Pillars &amp; Da Liu Ren study tools.</p>
+          </div>
+
+          <div class="app-body">
+            <ul class="feature-list" data-lang="hant">
+              <li><strong>免費朱墨傳統單日曆與桌面小工具</strong>：內建農曆、二十四節氣、七十二候、十二建除、生肖沖煞與四柱干支，提供小／中／大三種 iOS 桌面小工具（固定東八區 UTC+8 基準），永久免費無廣告。</li>
+              <li><strong>200 年統一交節曆算基準</strong>：1900–2099 年共 4,800 個交節時刻採用統一曆算基準，首頁日曆、小工具、八字與大六壬口徑一致。</li>
+              <li><strong>上卷 · 八字研習</strong>：四柱大運流年流月與逐日流日、原局與動態干支關係圖、31 項神煞與運歲查表、隨盤與錯題本刷題，內建 380 城真太陽時離線字典。</li>
+              <li><strong>下卷 · 大六壬研習</strong>：天圓地方栻盤、古法自右而左四課、九宗門拆解、百條《畢法賦》、全量 720 課與占案覆盤（存檔時同步保存起課參數與盤面快照，後續回看與覆盤保持口徑一致）。</li>
+              <li><strong>雙卷合璧聯動與脫敏複製</strong>：支援由八字本命行年一鍵卷內聯動起大六壬，並提供預設脫敏的盤面＋排盤事實錨定詞複製（分卷提供付費 JSON 備份與還原）。</li>
+            </ul>
+
+            <ul class="feature-list" data-lang="hans">
+              <li><strong>免费朱墨传统单日历与桌面小组件</strong>：内置农历、二十四节气、七十二候、十二建除、生肖冲煞与四柱干支，提供小/中/大三种 iOS 桌面小组件（固定东八区 UTC+8 基准），永久免费无广告。</li>
+              <li><strong>200 年统一交节历算基准</strong>：1900–2099 年共 4,800 个交节时刻采用统一历算基准，首页日历、小组件、八字与大六壬口径一致。</li>
+              <li><strong>上卷 · 八字研习</strong>：四柱大运流年流月与逐日流日、原局与动态干支关系图、31 项神煞与运岁查表、随盘与错题本刷题，内置 380 城真太阳时离线字典。</li>
+              <li><strong>下卷 · 大六壬研习</strong>：天圆地方栻盘、古法自右而左四课、九宗门拆解、百条《毕法赋》、全量 720 课与占案复盘（存档时同步保存起课参数与盘面快照，后续回看与复盘保持口径一致）。</li>
+              <li><strong>双卷合璧联动与脱敏复制</strong>：支持由八字本命行年一键卷内联动起大六壬，并提供默认脱敏的盘面＋排盘事实锚定词复制（分卷提供付费 JSON 备份与还原）。</li>
+            </ul>
+
+            <ul class="feature-list" data-lang="en">
+              <li><strong>100% Free Almanac &amp; Widgets</strong>: Ad-free Song-Ming traditional single-day calendar with lunar date, 24 solar terms, 72 pentads, and Small/Medium/Large iOS Home Screen widgets (fixed UTC+8 baseline).</li>
+              <li><strong>200-Year Unified Solar-Term Reference</strong>: All 4,800 solar terms from 1900 to 2099 share one unified reference across the Home Almanac, widgets, BaZi, and Da Liu Ren.</li>
+              <li><strong>Volume I · BaZi Study</strong>: Four Pillars, Luck Cycles, interactive stem-branch diagrams, 31 Shen-Sha lookups, and interactive chart quizzes across 380 offline cities.</li>
+              <li><strong>Volume II · Da Liu Ren</strong>: Classical board layout, 100 Bi Fa Fu entries, full 720 lessons, and case review logs storing cast parameters and chart snapshots together for consistent review.</li>
+              <li><strong>Cross-Volume Linking &amp; Redacted Copy</strong>: Launch Da Liu Ren directly from a BaZi natal/annual chart, plus redacted structured text export and per-volume JSON backup upon unlock.</li>
+            </ul>
+
+            <figure class="preview-shot">
+              <img src="ganzhi-preview.png" alt="《八字與大六壬》首頁宋明朱墨傳統單日曆與雙卷入口實拍預覽 / BaZi &amp; Da Liu Ren Home Almanac preview" loading="lazy" />
+              <figcaption data-lang="hant">首頁實拍：宋明朱墨傳統單日曆、節氣七十二候與上下雙卷入口</figcaption>
+              <figcaption data-lang="hans">首页实拍：宋明朱墨传统单日历、节气七十二候与上下双卷入口</figcaption>
+              <figcaption data-lang="en">Home Almanac preview: classical single-day calendar, solar terms &amp; dual-volume desk</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div>
+          <div class="price-box">
+            <div data-lang="hant"><strong>透明買斷制</strong>：首頁古曆單日曆與三尺寸桌面小工具永久免費；免費體驗含上卷 2 份自建命盤、每日 10 題、3 次複製，以及下卷 2 條占案、前 20 條《畢法賦》、前 24 課與 3 次複製。上卷 <span class="price-num">US$4.99</span> · 下卷 <span class="price-num">US$4.99</span> · 雙卷合集 <span class="price-num">US$7.99</span>（美國區參考價，實際以當地 App Store 顯示為準；單買兩卷合計 US$9.98，直接買雙卷合集 US$7.99 省 US$1.99〔約 20%〕；雙卷合集僅含八字與大六壬，不含紫微）。</div>
+            <div data-lang="hans"><strong>透明买断制</strong>：首页古历单日历与三尺寸桌面小组件永久免费；免费体验含上卷 2 份自建命盘、每日 10 题、3 次复制，以及下卷 2 条占案、前 20 条《毕法赋》、前 24 课与 3 次复制。上卷 <span class="price-num">US$4.99</span> · 下卷 <span class="price-num">US$4.99</span> · 双卷合集 <span class="price-num">US$7.99</span>（美国区参考价，实际以当地 App Store 显示为准；单买两卷合计 US$9.98，直接买双卷合集 US$7.99 省 US$1.99〔约 20%〕；双卷合集仅含八字与大六壬，不含紫微）。</div>
+            <div data-lang="en"><strong>One-Time Unlock</strong>: Home almanac &amp; 3 widget sizes free forever. Free trial includes 2 BaZi charts, 10 daily quizzes, 3 copies; 2 Da Liu Ren cases, 20 BiFaFu entries, 24 lessons, and 3 copies. BaZi <span class="price-num">$4.99</span> · Da Liu Ren <span class="price-num">$4.99</span> · Dual Bundle <span class="price-num">$7.99</span> (US reference prices; local App Store pricing applies. Buying both separately totals $9.98; the $7.99 bundle saves $1.99 (~20%) and includes BaZi + Da Liu Ren only, excluding Ziwei Study).</div>
+          </div>
+          <div class="app-foot">
+            <span class="btn-soon" data-lang="hant">即將上架 App Store</span>
+            <span class="btn-soon" data-lang="hans">即将上架 App Store</span>
+            <span class="btn-soon" data-lang="en">Coming Soon on App Store</span>
+            <a class="btn-ghost" href="privacy-ganzhi.html" data-lang="hant">《隱私政策》</a>
+            <a class="btn-ghost" href="privacy-ganzhi.html" data-lang="hans">《隐私政策》</a>
+            <a class="btn-ghost" href="privacy-ganzhi.html" data-lang="en">Privacy Policy</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- App 2: 紫微研習 -->
+      <article class="app-card">
+        <div>
+          <div class="app-head">
+            <div class="app-badge" data-lang="hant">卷二 · 系統自學 × 視覺化飛化工作臺</div>
+            <div class="app-badge" data-lang="hans">卷二 · 系统自学 × 可视化飞化工作台</div>
+            <div class="app-badge" data-lang="en">APP 02 · INTERACTIVE ZI WEI DOU SHU WORKBOOK</div>
+
+            <h2 data-lang="hant">紫微研習</h2>
+            <h2 data-lang="hans">紫微研习</h2>
+            <h2 data-lang="en">Ziwei Study</h2>
+
+            <p class="app-tagline" data-lang="hant">邊看自己的盤、邊讀《全書》古籍、邊刷題複習的純離線紫微斗數自學本。</p>
+            <p class="app-tagline" data-lang="hans">边看自己的盘、边读《全书》古籍、边刷题复习的纯离线紫微斗数自学本。</p>
+            <p class="app-tagline" data-lang="en">Learn classical Zi Wei Dou Shu directly on your own natal chart with 207 lessons and 486 exercises.</p>
+          </div>
+
+          <div class="app-body">
+            <ul class="feature-list" data-lang="hant">
+              <li><strong>宋明礦物四色「宮干飛化」與連環追飛</strong>：點選任一宮位直顯祿、權、科、忌落宮射線與自化標記，支援一指連環追飛與退回上一手。</li>
+              <li><strong>7 階段共 207 張課卡（含古籍摘錄、現代解讀與命盤對照）</strong>：以明代《紫微斗數全書》三合體系為綱，搭配 407 道知識題及 79 道盤上實作題，支援半屏盤面與課文對照學習。</li>
+              <li><strong>486 道知識與實盤練習＋間隔複習</strong>：涵蓋知識測驗、盤上點選實操與「三方四正隨手練」，自動按 1/3/7/15/30 天安排本機複習排程。</li>
+              <li><strong>結構化「盤面＋研習約束詞」一鍵複製</strong>：預設隱去姓名、精確生辰與自由輸入的提問原文，將排盤清單與《全書》口徑打包複製，便於自存筆記或貼入外部學習工具對照。</li>
+              <li><strong>3x 高解析度宣紙／墨紙命盤圖匯出</strong>：支援日夜雙主題一鍵匯出高解析命盤研習圖（圖底附應用名稱與研習聲明），便於筆記歸檔與同好交流。</li>
+            </ul>
+
+            <ul class="feature-list" data-lang="hans">
+              <li><strong>宋明矿物四色“宫干飞化”与连环追飞</strong>：点选任一宫位直显禄、权、科、忌落宫射线与自化标记，支持一指连环追飞与退回上一手。</li>
+              <li><strong>7 阶段共 207 张课卡（含古籍摘录、现代解读与命盘对照）</strong>：以明代《紫微斗数全书》三合体系为纲，搭配 407 道知识题及 79 道盘上实作题，支持半屏盘面与课文对照学习。</li>
+              <li><strong>486 道知识与实盘练习＋间隔复习</strong>：涵盖知识测验、盘上点选实操与“三方四正随手练”，自动按 1/3/7/15/30 天安排本机复习排程。</li>
+              <li><strong>结构化“盘面＋研习约束词”一键复制</strong>：默认隐去姓名、精确生辰与自由输入的提问原文，将排盘清单与《全书》口径打包复制，便于自存笔记或粘贴至外部学习工具对照。</li>
+              <li><strong>3x 高分辨率宣纸／墨纸命盘图导出</strong>：支持日夜双主题一键导出高解析命盘研习图（图底附应用名称与研习声明），便于笔记归档与同好交流。</li>
+            </ul>
+
+            <ul class="feature-list" data-lang="en">
+              <li><strong>Four-Color Flying Star Visualization</strong>: Tap any palace to highlight Lu, Quan, Ke, and Ji transformations in Song-Ming mineral hues with chained traversal and one-tap step back.</li>
+              <li><strong>207 Structured Classical Lessons across 7 Stages</strong>: Includes classical text excerpts, modern explanations, and chart bindings grounded in the Ming-dynasty <em>Zi Wei Dou Shu Quan Shu</em>, paired with 407 knowledge drills and 79 interactive on-chart exercises.</li>
+              <li><strong>486 Exercises &amp; Local Spaced Repetition</strong>: Concept checks, interactive palace tapping, and an on-device 1/3/7/15/30-day review scheduler.</li>
+              <li><strong>Redacted Chart &amp; Study Prompt Export</strong>: Omits names, exact birth details, and free-text Q&amp;A prompts by default for clean personal notes or external study tools.</li>
+              <li><strong>3x HD Xuan-Paper &amp; Ink-Paper Posters</strong>: High-resolution chart exports in Light and Night reading themes (includes app title &amp; study disclaimer footer).</li>
+            </ul>
+
+            <div class="swatch-row" aria-label="Four Transformations Palette" data-lang="hant">
+              <span class="swatch s-lu">祿 · 松煙綠</span>
+              <span class="swatch s-quan">權 · 赭石珀</span>
+              <span class="swatch s-ke">科 · 花青藍</span>
+              <span class="swatch s-ji">忌 · 胭脂朱</span>
+            </div>
+            <div class="swatch-row" aria-label="四化配色" data-lang="hans">
+              <span class="swatch s-lu">禄 · 松烟绿</span>
+              <span class="swatch s-quan">权 · 赭石珀</span>
+              <span class="swatch s-ke">科 · 花青蓝</span>
+              <span class="swatch s-ji">忌 · 胭脂朱</span>
+            </div>
+            <div class="swatch-row" aria-label="Four Transformations Palette" data-lang="en">
+              <span class="swatch s-lu">Lu · Pine Green</span>
+              <span class="swatch s-quan">Quan · Ochre</span>
+              <span class="swatch s-ke">Ke · Indigo</span>
+              <span class="swatch s-ji">Ji · Vermilion</span>
+            </div>
+
+            <figure class="preview-shot">
+              <img src="ziwei-preview.png" alt="《紫微研習》宣紙命盤與四色宮干飛化實拍預覽 / Ziwei Study chart preview" loading="lazy" />
+              <figcaption data-lang="hant">內建示例盤實拍：四色宮干飛化與中宮連環追飛</figcaption>
+              <figcaption data-lang="hans">内置示例盘实拍：四色宫干飞化与中宫连环追飞</figcaption>
+              <figcaption data-lang="en">Built-in sample chart: 4-color flying stars &amp; chained center overview</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div>
+          <div class="price-box">
+            <div data-lang="hant"><strong>透明買斷制</strong>：免費體驗 2 張個人命盤、完整 6 層運限排盤、階段一全部 32 課與題庫。一次買斷 <span class="price-num">US$7.99</span>（美國區參考價，實際以當地 App Store 顯示為準）永久解鎖其餘 175 課（全 207 課）、486 題、無限命盤、約束詞複製與 3x 高清圖。</div>
+            <div data-lang="hans"><strong>透明买断制</strong>：免费体验 2 张个人命盘、完整 6 层运限排盘、阶段一全部 32 课与题库。一次买断 <span class="price-num">US$7.99</span>（美国区参考价，实际以当地 App Store 显示为准）永久解锁其余 175 课（全 207 课）、486 题、无限命盘、约束词复制与 3x 高清图。</div>
+            <div data-lang="en"><strong>One-Time Unlock</strong>: Free tier includes 2 charts, full 6-layer timing, and all 32 Stage-1 lessons. Unlock the remaining 175 lessons (207 total), 486 drills, unlimited charts, and 3x HD posters for <span class="price-num">$7.99</span> once (US reference price; local App Store pricing applies).</div>
+          </div>
+          <div class="app-foot">
+            <span class="btn-soon" data-lang="hant">即將上架 App Store</span>
+            <span class="btn-soon" data-lang="hans">即将上架 App Store</span>
+            <span class="btn-soon" data-lang="en">Coming Soon on App Store</span>
+            <a class="btn-ghost" href="privacy-ziwei.html" data-lang="hant">《隱私政策》</a>
+            <a class="btn-ghost" href="privacy-ziwei.html" data-lang="hans">《隐私政策》</a>
+            <a class="btn-ghost" href="privacy-ziwei.html" data-lang="en">Privacy Policy</a>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="principles">
+      <h2 class="section-title" data-lang="hant">為什麼我們堅持這三個設計底線？</h2>
+      <h2 class="section-title" data-lang="hans">为什么我们坚持这三个设计底线？</h2>
+      <h2 class="section-title" data-lang="en">Three Non-Negotiable Principles</h2>
+
+      <div class="grid-3">
+        <div class="mini-card">
+          <h3 data-lang="hant">生辰資料只留在你的 iPhone</h3>
+          <h3 data-lang="hans">生辰资料只留在你的 iPhone</h3>
+          <h3 data-lang="en">Your Birth Data Stays on Your Device</h3>
+          <p data-lang="hant">兩款應用皆在系統層攔截外部網路請求，無帳號、無雲端資料庫、無追蹤 SDK。換機只需透過本機 JSON 備份自行遷移。</p>
+          <p data-lang="hans">两款应用均在系统层拦截外部网络请求，无账号、无云端数据库、无追踪 SDK。换机只需通过本机 JSON 备份自行迁移。</p>
+          <p data-lang="en">Both apps block external HTTP requests at the system level. No accounts, no analytics, and full local JSON backup under your control.</p>
+        </div>
+
+        <div class="mini-card">
+          <h3 data-lang="hant">只做文化研習，不做焦慮行銷</h3>
+          <h3 data-lang="hans">只做文化研习，不做焦虑营销</h3>
+          <h3 data-lang="en">Study Tools, Never Fear-Based Fortune Telling</h3>
+          <p data-lang="hant">不給吉凶打分、不推開運商品、不販賣焦慮。把古籍原典、曆算規則與視覺圖解交給你，讓學習回歸冷靜、克制與可驗證。</p>
+          <p data-lang="hans">不给吉凶打分、不推开运商品、不贩卖焦虑。把古籍原典、历算规则与视觉图解交给你，让学习回归冷静、克制与可验证。</p>
+          <p data-lang="en">No automated fortune scores or upsells. Grounded in classical texts, verifiable astronomical rules, and clear visual diagrams.</p>
+        </div>
+
+        <div class="mini-card">
+          <h3 data-lang="hant">簡繁一鍵切換，全球城市適配</h3>
+          <h3 data-lang="hans">简繁一键切换，全球城市适配</h3>
+          <h3 data-lang="en">Traditional &amp; Simplified Chinese, Global Cities</h3>
+          <p data-lang="hant">面向港澳臺、新馬與全球華語研習者設計，內建全球主要城市經緯度與歷史時區／真太陽時校正，一次買斷、無訂閱扣款。</p>
+          <p data-lang="hans">面向港澳台、新马与全球华语研习者设计，内置全球主要城市经纬度与历史时区／真太阳时校正，一次买断、无订阅扣款。</p>
+          <p data-lang="en">Built for global Chinese-speaking learners with instant Traditional/Simplified switching, historical timezone &amp; longitude support, and a simple one-time purchase.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div>
+        <span data-lang="hant">傳統文化與古曆研習工具 · 僅供文化研究與自學參考，不構成醫療、法律或財務建議。</span>
+        <span data-lang="hans">传统文化与古历研习工具 · 仅供文化研究与自学参考，不构成医疗、法律或财务建议。</span>
+        <span data-lang="en">Classical Chinese cultural &amp; calendar study tools. For educational reference only.</span>
+      </div>
+      <div class="footer-links">
+        <a href="privacy-ganzhi.html" data-lang="hant">八字與大六壬隱私政策</a>
+        <a href="privacy-ganzhi.html" data-lang="hans">八字与大六壬隐私政策</a>
+        <a href="privacy-ganzhi.html" data-lang="en">BaZi &amp; Da Liu Ren Privacy</a>
+        <a href="privacy-ziwei.html" data-lang="hant">紫微研習隱私政策</a>
+        <a href="privacy-ziwei.html" data-lang="hans">紫微研习隐私政策</a>
+        <a href="privacy-ziwei.html" data-lang="en">Ziwei Study Privacy</a>
+        <a href="support.html" data-lang="hant">技術支援</a>
+        <a href="support.html" data-lang="hans">技术支持</a>
+        <a href="support.html" data-lang="en">Support</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    function setLang(mode) {
+      document.body.className = mode === 'hant' ? '' : ('mode-' + mode);
+      document.documentElement.lang = mode === 'hant' ? 'zh-Hant' : (mode === 'hans' ? 'zh-Hans' : 'en');
+      document.getElementById('btn-hant').className = mode === 'hant' ? 'active' : '';
+      document.getElementById('btn-hans').className = mode === 'hans' ? 'active' : '';
+      document.getElementById('btn-en').className = mode === 'en' ? 'active' : '';
+      try { localStorage.setItem('study_site_lang', mode); } catch (e) {}
+    }
+    (function initLang() {
+      var params = new URLSearchParams(window.location.search);
+      var q = params.get('lang');
+      if (q === 'hant' || q === 'hans' || q === 'en') { setLang(q); return; }
+      try {
+        var saved = localStorage.getItem('study_site_lang');
+        if (saved === 'hant' || saved === 'hans' || saved === 'en') { setLang(saved); return; }
+      } catch (e) {}
+      var nav = (navigator.language || '').toLowerCase();
+      if (nav.indexOf('zh-cn') === 0 || nav.indexOf('zh-sg') === 0 || nav.indexOf('zh-hans') === 0) setLang('hans');
+      else if (nav.indexOf('zh') !== 0 && nav.indexOf('en') === 0) setLang('en');
+    })();
+  </script>
+</body>
+</html>
